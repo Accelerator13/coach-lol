@@ -1,0 +1,20 @@
+html, body { margin: 0; background: transparent; overflow: hidden; user-select: none; }
+body { font: 600 13px/1.25 "Segoe UI", system-ui, sans-serif; color: #e9eef7; }
+.overlay {
+  margin: 4px; padding: 8px 10px 6px; border-radius: 10px;
+  background: rgba(8, 12, 20, 0.72); border: 1px solid rgba(201, 170, 113, 0.45);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+}
+header { display: flex; align-items: center; gap: 6px; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: #c9aa71; margin-bottom: 6px; }
+.ponto { width: 7px; height: 7px; border-radius: 50%; background: #3ddc84; }
+.tempo { margin-left: auto; font-variant-numeric: tabular-nums; color: #9aa7bd; }
+ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+li { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 8px; padding: 3px 0; }
+li .nome { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+li .falta { font-variant-numeric: tabular-nums; font-size: 15px; }
+li.vivo .falta { color: #3ddc84; }
+li.perto .falta { color: #ffb547; }
+li.acabou { opacity: 0.45; }
+.barra { grid-column: 1 / -1; height: 3px; border-radius: 2px; background: rgba(255, 255, 255, 0.1); overflow: hidden; }
+.barra span { display: block; height: 100%; background: #c9aa71; }
+li.perto .barra span { background: #ffb547; }

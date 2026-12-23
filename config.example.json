@@ -1,0 +1,28 @@
+{
+  "riotApiKey": "",
+  "plataforma": "br1",
+  "regiao": "americas",
+  "modo": "tryhard",
+
+  "voz": { "ativa": true, "velocidade": 1 },
+
+  "modulos": { "objetivos": true, "abates": true, "jungle": true, "scout": true, "analise": true, "selecao": true },
+
+  "overlay": { "ativo": false, "canto": "direita" },
+
+  "scout": { "partidasRecentes": 10, "falarTodos": false },
+
+  "avisosAntes": [60, 30],
+
+  "tempos": {
+    "primeiroDragao": 300,
+    "respawnDragao": 300,
+    "respawnAnciao": 360,
+    "vastilarvas": 480,
+    "vastilarvasSomem": 885,
+    "arauto": 900,
+    "arautoSome": 1185,
+    "primeiroBarao": 1200,
+    "respawnBarao": 360
+  }
+}

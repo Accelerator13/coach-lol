@@ -1,0 +1,39 @@
+{
+  "name": "coach-lol",
+  "version": "0.3.0",
+  "description": "Coach por voz em tempo real para League of Legends (objetivos, ganks, abates e scout dos inimigos)",
+  "private": true,
+  "main": "app/main.js",
+  "scripts": {
+    "app": "electron .",
+    "start": "node src/index.js",
+    "simular": "node src/index.js --simulador",
+    "simular-selecao": "node src/index.js --selecao",
+    "test": "node --test",
+    "instalador": "electron-builder --win nsis"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "devDependencies": {
+    "electron": "^45.7.0",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "com.coachlol.app",
+    "productName": "Coach LoL",
+    "files": [
+      "app/**/*",
+      "src/**/*",
+      "tools/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": "nsis"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    }
+  }
+}

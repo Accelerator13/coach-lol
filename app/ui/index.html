@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Coach LoL</title>
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <header class="topo">
+    <div class="marca">
+      <svg class="marca-icone" viewBox="0 0 32 32" aria-hidden="true">
+        <path d="M16 2 29 9v14l-13 7L3 23V9z" fill="none" stroke="currentColor" stroke-width="2.2"/>
+        <path d="M11 20.5a7 7 0 1 1 10 0" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+        <circle cx="16" cy="16" r="2.4" fill="currentColor"/>
+      </svg>
+      <span>Coach LoL</span>
+    </div>
+
+    <nav class="abas" role="tablist">
+      <button class="aba ativa" data-aba="aoVivo" role="tab">Ao vivo</button>
+      <button class="aba" data-aba="historico" role="tab">Histórico</button>
+      <button class="aba" data-aba="config" role="tab">Configurações</button>
+    </nav>
+
+    <div class="topo-direita">
+      <div class="status" id="status">
+        <span class="status-ponto"></span>
+        <span class="status-texto">Iniciando…</span>
+      </div>
+      <div class="segmentado" id="modo" role="radiogroup" aria-label="Modo de voz">
+        <button data-modo="tryhard" role="radio">Tryhard</button>
+        <button data-modo="fun" role="radio">Fun</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- AO VIVO -->
+    <section class="tela ativa" id="aoVivo">
+      <div class="painel feed-painel">
+        <div class="painel-topo">
+          <h2>Feed ao vivo</h2>
+          <div class="acoes">
+            <button class="botao secundario" id="btnTestarVoz">Testar voz</button>
+            <button class="botao secundario" id="btnSimularSelecao">Simular seleção</button>
+            <button class="botao" id="btnSimular">Simular partida</button>
+          </div>
+        </div>
+        <ol class="feed" id="feed"></ol>
+        <div class="vazio" id="feedVazio">
+          <strong>Nenhum aviso ainda.</strong>
+          <span>Abra uma partida no LoL ou clique em <em>Simular partida</em> para ver o coach funcionando.</span>
+        </div>
+      </div>
+
+      <div class="coluna">
+        <div class="painel" id="painelSelecao" hidden>
+          <div class="painel-topo">
+            <h2>Seleção de campeões</h2>
+            <span class="etiqueta" id="selecaoPosicao"></span>
+          </div>
+          <div class="selecao">
+            <div><h3>Seu time</h3><ul id="selecaoAliados"></ul></div>
+            <div><h3>Inimigos</h3><ul id="selecaoInimigos"></ul></div>
+          </div>
+          <p class="dano" id="selecaoDano"></p>
+          <ul class="dicas" id="selecaoDicas"></ul>
+        </div>
+
+        <div class="painel" id="painelTimers" hidden>
+          <div class="painel-topo">
+            <h2>Objetivos</h2>
+            <span class="tempo-jogo" id="timersTempo"></span>
+          </div>
+          <ul class="timers" id="timers"></ul>
+        </div>
+
+        <div class="painel" id="painelAnalise" hidden>
+          <div class="painel-topo">
+            <h2>Análise da última partida</h2>
+          </div>
+          <div class="analise" id="analise"></div>
+        </div>
+
+        <div class="painel">
+          <div class="painel-topo">
+            <h2>Scout dos inimigos</h2>
+          </div>
+          <p class="aviso-scout" id="scoutMsg">Os dados dos inimigos aparecem quando a partida começa.</p>
+          <div class="scout" id="scout"></div>
+        </div>
+
+        <div class="painel">
+          <div class="painel-topo">
+            <h2>Módulos</h2>
+          </div>
+          <ul class="modulos" id="modulos"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- HISTÓRICO -->
+    <section class="tela" id="historico">
+      <div class="resumo" id="resumo"></div>
+      <div class="painel">
+        <div class="painel-topo">
+          <h2>Partidas</h2>
+          <button class="botao secundario" id="btnLimparHistorico">Limpar histórico</button>
+        </div>
+        <div class="tabela-rolagem">
+          <table class="tabela">
+            <thead>
+              <tr><th>Data</th><th>Campeão</th><th>Resultado</th><th class="num">K / D / A</th><th class="num">CS</th><th class="num">Duração</th><th></th><th></th></tr>
+            </thead>
+            <tbody id="tabelaHistorico"></tbody>
+          </table>
+        </div>
+        <div class="vazio" id="historicoVazio">
+          <strong>Nenhuma partida registrada.</strong>
+          <span>Cada partida que o coach acompanhar aparece aqui.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONFIGURAÇÕES -->
+    <section class="tela" id="config">
+      <form class="config" id="formConfig">
+        <div class="painel">
+          <h2>Chave da API da Riot</h2>
+          <p class="ajuda">Necessária só para o scout dos inimigos. A chave de desenvolvedor vence a cada 24 horas.</p>
+          <div class="linha">
+            <input type="password" id="cfgChave" placeholder="RGAPI-xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx" autocomplete="off" spellcheck="false">
+            <button type="button" class="botao secundario" id="btnMostrarChave">Mostrar</button>
+            <button type="button" class="botao secundario" id="btnPortalRiot">Pegar chave</button>
+          </div>
+        </div>
+
+        <div class="painel">
+          <h2>Voz</h2>
+          <label class="interruptor">
+            <input type="checkbox" id="cfgVozAtiva">
+            <span class="trilho"></span>
+            <span>Falar os avisos (voz do Windows)</span>
+          </label>
+          <label class="campo">
+            <span>Velocidade da fala <output id="velValor">0</output></span>
+            <input type="range" id="cfgVelocidade" min="-5" max="5" step="1">
+          </label>
+        </div>
+
+        <div class="painel">
+          <h2>Avisos de objetivos</h2>
+          <p class="ajuda">Quanto tempo antes de cada Dragão, Vastilarvas, Arauto e Barão o coach avisa.</p>
+          <div class="chips" id="cfgAvisos">
+            <label><input type="checkbox" value="120"><span>2 min</span></label>
+            <label><input type="checkbox" value="90"><span>1:30</span></label>
+            <label><input type="checkbox" value="60"><span>1 min</span></label>
+            <label><input type="checkbox" value="30"><span>30 s</span></label>
+            <label><input type="checkbox" value="15"><span>15 s</span></label>
+          </div>
+        </div>
+
+        <div class="painel">
+          <h2>Overlay com timers</h2>
+          <p class="ajuda">Uma janelinha transparente por cima do jogo com o tempo de Dragão, Vastilarvas, Arauto e Barão. Não recebe cliques e não lê a tela. Use o LoL em modo <strong>Sem bordas</strong> ou <strong>Janela</strong> (em Tela cheia o jogo cobre o overlay).</p>
+          <label class="interruptor">
+            <input type="checkbox" id="cfgOverlay">
+            <span class="trilho"></span>
+            <span>Mostrar o overlay durante as partidas</span>
+          </label>
+          <label class="campo">
+            <span>Lado da tela</span>
+            <select id="cfgOverlayCanto">
+              <option value="direita">Direita</option>
+              <option value="esquerda">Esquerda</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="painel">
+          <h2>Scout</h2>
+          <label class="campo">
+            <span>Ranqueadas recentes analisadas por inimigo</span>
+            <input type="number" id="cfgPartidas" min="0" max="20" step="1">
+          </label>
+          <label class="interruptor">
+            <input type="checkbox" id="cfgFalarTodos">
+            <span class="trilho"></span>
+            <span>Falar de todos os inimigos (desligado: só o seu oponente de lane e o jungler)</span>
+          </label>
+        </div>
+
+        <div class="rodape-config">
+          <button type="button" class="botao secundario" id="btnPastaDados">Abrir pasta de dados</button>
+          <span class="ajuda">Os tempos de spawn dos objetivos ficam no config.json dessa pasta.</span>
+          <button type="submit" class="botao">Salvar</button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

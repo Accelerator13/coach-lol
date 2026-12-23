@@ -1,0 +1,3 @@
+node_modules/
+# Guarda sua chave da Riot: nunca suba para o GitHub
+config.json
